@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px 45px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e86de;
+            margin-bottom: 25px;
+        }
+
+        .result {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #27ae60;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #2e86de;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2163a6;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Loan Approval Result</h1>
+
+        <div class="result">
+            Loan Status: {{results}}
+        </div>
+
+        <a class="btn" href="/">Make Another Prediction</a>
+
+        <!--
+        <div class="footer">
+            Powered by ML Model
+        </div>
+        -->
+    </div>
+</body>
+</html>

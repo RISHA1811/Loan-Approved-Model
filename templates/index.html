@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Loan Approval Prediction</h2>
+
+    <form action="{{url_for('loan_predict')}}" method="POST">
+
+        <label>Married</label>
+        <select name="MARRIED" required>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label>Education</label>
+        <select name="EDUCATION" required>
+            <option value="1">Graduate</option>
+            <option value="0">Not Graduate</option>
+        </select>
+
+        <label>Working</label>
+        <select name="WORKING" required>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+
+        <label>Income</label>
+        <input type="number" name="INCOME" required>
+
+        <label>Loan Amount (in thousand)</label>
+        <input type="number" name="LOAN_AMOUNT" required>
+
+        <label>Monthly_Installment</label>
+        <input type="number" name="MONTHLY_INSTALLMENT" required>
+
+
+        <label>Credit History</label>
+        <select name="CREDIT" required>
+            <option value="1">Good</option>
+            <option value="0">Bad</option>
+        </select>
+
+        <label>Property Area</label>
+        <select name="PROPERTY" required>
+            <option value="1">Urban</option>
+            <option value="0">Rural</option>
+        </select>
+
+        <button type="submit">Check Loan Status</button>
+    </form>
+
+    <!-- {% if prediction %}
+    <div class="result">
+        if results==1:
+            Loan Status: Approved
+        else:
+            Loan Status: Not Approved
+    </div>
+    {% endif %} -->
+
+</div>
+
+</body>
+</html>
